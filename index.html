@@ -97,6 +97,14 @@
       font-size: 0.9375rem;
       line-height: 1.65;
     }
+    /* Centrado automático cuando hay un único flyer en la grilla de Comunicados y Flyers */
+    #contenedor-flyers > article:only-child {
+      grid-column: 1 / -1;
+      max-width: 28rem;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white flex flex-col min-h-screen overflow-x-hidden">
@@ -623,6 +631,94 @@
       </div>
     </section>
 
+    <!-- ==================== SECCIÓN DE AVISOS Y FLYERS DESTACADOS ==================== -->
+    <section id="avisos-flyers" class="py-12 sm:py-20 bg-white border-b border-slate-200/80 scroll-mt-16 sm:scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Encabezado de la Sección -->
+        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200/80 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-2.5 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+            <span>Avisos Destacados</span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-slate-900 tracking-tight">
+            Comunicados y Flyers Oficiales
+          </h2>
+          <p class="mt-2.5 text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed">
+            Tocá cualquier imagen o flyer para ampliarlo en pantalla completa y leer todos los detalles con comodidad desde tu celular o computadora.
+          </p>
+        </div>
+
+        <!-- Grilla Responsiva de Flyers -->
+        <div id="contenedor-flyers" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+
+          <!-- Flyer 1: Mesas de Exámenes — Turno Diciembre -->
+          <article class="bg-white rounded-2xl border border-slate-200/90 shadow-md hover:shadow-lg transition-all duration-200 overflow-hidden flex flex-col group">
+            <!-- Etiqueta Superior -->
+            <div class="px-4 sm:px-5 pt-4 pb-3 flex items-center justify-between gap-2 border-b border-slate-100 bg-brand-50/60">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-700 text-white">
+                Mesas de Exámenes · Diciembre 2026
+              </span>
+              <span class="text-[11px] font-medium text-brand-800">Tocá para ampliar</span>
+            </div>
+
+            <!-- Imagen Completa del Flyer (sin recortar texto) -->
+            <div class="p-3 sm:p-4 bg-slate-50">
+              <button
+                type="button"
+                class="flyer-open-trigger relative block w-full rounded-xl overflow-hidden bg-white border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-zoom-in"
+                data-flyer-src="flyer-mesas-diciembre-2026.jpg"
+                data-flyer-title="Mesas de Exámenes — Turno Diciembre"
+                data-flyer-subtitle="Nivel Secundario · Lunes 21 y Martes 22 de diciembre"
+                aria-label="Ampliar flyer: Mesas de Exámenes — Turno Diciembre"
+              >
+                <img
+                  src="flyer-mesas-diciembre-2026.jpg"
+                  alt="Flyer oficial: Mesas de Exámenes Turno Diciembre — Nivel Secundario, Lunes 21 y Martes 22 de diciembre"
+                  class="w-full h-auto max-h-[540px] object-contain mx-auto transition-transform duration-300 group-hover:scale-[1.01]"
+                  loading="lazy"
+                >
+                <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-xs font-semibold backdrop-blur-xs shadow-sm">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                  </svg>
+                  <span>Ampliar</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Título, Bajada y Acción -->
+            <div class="p-4 sm:p-5 flex flex-col gap-3 flex-grow justify-between">
+              <div>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 tracking-tight leading-snug">
+                  Mesas de Exámenes — Turno Diciembre
+                </h3>
+                <p class="mt-1 text-sm text-slate-600 leading-relaxed">
+                  Nivel Secundario · Lunes 21 y Martes 22 de diciembre
+                </p>
+              </div>
+              <button
+                type="button"
+                class="flyer-open-trigger w-full inline-flex items-center justify-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm px-4 py-3 rounded-xl shadow-xs hover:shadow transition-all duration-200 active:scale-98 cursor-pointer"
+                data-flyer-src="flyer-mesas-diciembre-2026.jpg"
+                data-flyer-title="Mesas de Exámenes — Turno Diciembre"
+                data-flyer-subtitle="Nivel Secundario · Lunes 21 y Martes 22 de diciembre"
+              >
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+                <span>Ver en pantalla completa</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- AGREGAR NUEVO FLYER AQUÍ -->
+
+        </div>
+
+      </div>
+    </section>
+
     <!-- ==================== SECCIÓN DE NOVEDADES Y COMUNICADOS ==================== -->
     <section id="novedades" class="py-12 sm:py-20 bg-gradient-to-b from-brand-50/75 via-slate-100/80 to-brand-50/50 border-b border-brand-200/70 scroll-mt-16 sm:scroll-mt-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1137,6 +1233,68 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL LIGHTBOX DE FLYERS ==================== -->
+  <div
+    id="flyer-lightbox-modal"
+    class="fixed inset-0 z-50 hidden flex-col items-center justify-center p-3 sm:p-6 bg-slate-900/90 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="flyer-lightbox-title"
+  >
+    <div id="flyer-lightbox-container" class="w-full max-w-4xl flex flex-col max-h-[95vh] gap-3">
+      
+      <!-- Barra Superior del Lightbox -->
+      <div class="flex items-center justify-between gap-3 bg-slate-900/80 border border-white/15 rounded-2xl px-4 py-3 text-white shadow-lg">
+        <div class="min-w-0">
+          <h3 id="flyer-lightbox-title" class="font-display font-bold text-sm sm:text-base md:text-lg leading-tight truncate">
+            Mesas de Exámenes — Turno Diciembre
+          </h3>
+          <p id="flyer-lightbox-subtitle" class="text-xs sm:text-sm text-slate-300 truncate mt-0.5">
+            Nivel Secundario · Lunes 21 y Martes 22 de diciembre
+          </p>
+        </div>
+        <button
+          id="close-flyer-lightbox-btn"
+          type="button"
+          class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-accent-400 cursor-pointer"
+          aria-label="Cerrar imagen ampliada"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Imagen Ampliada -->
+      <div id="flyer-lightbox-stage" class="flex-1 min-h-0 flex items-center justify-center overflow-auto rounded-2xl">
+        <img
+          id="flyer-lightbox-img"
+          src="flyer-mesas-diciembre-2026.jpg"
+          alt="Flyer oficial ampliado"
+          class="max-h-[74vh] w-auto max-w-full object-contain rounded-xl shadow-2xl bg-white"
+        >
+      </div>
+
+      <!-- Barra Inferior del Lightbox -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5">
+        <a
+          id="flyer-lightbox-download"
+          href="flyer-mesas-diciembre-2026.jpg"
+          target="_blank"
+          rel="noopener noreferrer"
+          download="flyer-mesas-diciembre-2026.jpg"
+          class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition-colors"
+        >
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Abrir imagen / Descargar</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
   <!-- ==================== SCRIPT MENÚ MÓVIL ==================== -->
   <script>
     (function () {
@@ -1218,6 +1376,80 @@
 
       setupPdfModal("open-ficha-modal-btn", "ficha-pdf-modal", "close-ficha-modal-btn");
       setupPdfModal("open-entrevista-modal-btn", "entrevista-pdf-modal", "close-entrevista-modal-btn");
+    })();
+  </script>
+
+  <!-- ==================== SCRIPT LIGHTBOX DE FLYERS ==================== -->
+  <script>
+    (function () {
+      const modal = document.getElementById("flyer-lightbox-modal");
+      const closeBtn = document.getElementById("close-flyer-lightbox-btn");
+      const stage = document.getElementById("flyer-lightbox-stage");
+      const imgEl = document.getElementById("flyer-lightbox-img");
+      const titleEl = document.getElementById("flyer-lightbox-title");
+      const subtitleEl = document.getElementById("flyer-lightbox-subtitle");
+      const downloadEl = document.getElementById("flyer-lightbox-download");
+      const triggers = document.querySelectorAll(".flyer-open-trigger");
+
+      if (!modal || !closeBtn || !imgEl || !triggers.length) return;
+
+      let lastFocusedEl = null;
+
+      function openLightbox(trigger) {
+        const src = trigger.getAttribute("data-flyer-src") || "";
+        const title = trigger.getAttribute("data-flyer-title") || "Comunicado Oficial";
+        const subtitle = trigger.getAttribute("data-flyer-subtitle") || "";
+
+        if (src) {
+          imgEl.src = src;
+          imgEl.alt = title;
+          if (downloadEl) {
+            downloadEl.href = src;
+            downloadEl.setAttribute("download", src.split("/").pop());
+          }
+        }
+        if (titleEl) titleEl.textContent = title;
+        if (subtitleEl) {
+          subtitleEl.textContent = subtitle;
+          subtitleEl.classList.toggle("hidden", !subtitle);
+        }
+
+        lastFocusedEl = trigger;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.classList.add("overflow-hidden");
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+        if (lastFocusedEl) {
+          lastFocusedEl.focus();
+          lastFocusedEl = null;
+        }
+      }
+
+      triggers.forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          openLightbox(trigger);
+        });
+      });
+
+      closeBtn.addEventListener("click", closeLightbox);
+
+      modal.addEventListener("click", function (event) {
+        if (event.target === modal || event.target === stage) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !modal.classList.contains("hidden")) {
+          closeLightbox();
+        }
+      });
     })();
   </script>
 
